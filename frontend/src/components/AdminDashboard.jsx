@@ -27,7 +27,7 @@ function money(value) {
 
 function Stat({ icon: Icon, label, value, detail }) {
   return (
-    <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <article className="rounded-2xl border border-white/10 bg-white/3 p-5">
       <div className="flex items-center justify-between">
         <p className="text-sm text-slate-400">{label}</p>
         <span className="rounded-xl bg-cyan-400/10 p-2.5 text-cyan-400">
@@ -266,7 +266,7 @@ export default function AdminDashboard() {
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
-      <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-7 sm:p-10">
+      <div className="rounded-3xl border border-white/10 bg-linear-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-7 sm:p-10">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
             <p className="eyebrow">ParkEasy Administration</p>
@@ -332,7 +332,7 @@ export default function AdminDashboard() {
             <Stat icon={CalendarDays} label="Total bookings" value={stats?.total_bookings} detail="All booking records" />
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-3">
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-2">
+            <article className="rounded-2xl border border-white/10 bg-white/3 p-6 lg:col-span-2">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h3 className="font-semibold text-white">Current occupancy</h3>
@@ -348,7 +348,7 @@ export default function AdminDashboard() {
                 <div><p className="text-2xl font-bold text-white">{stats?.available_slots ?? "—"}</p><p className="text-xs text-slate-400">Available slots</p></div>
               </div>
             </article>
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <article className="rounded-2xl border border-white/10 bg-white/3 p-6">
               <h3 className="font-semibold text-white">Booking summary</h3>
               <div className="mt-5 space-y-4">
                 {[
@@ -371,7 +371,7 @@ export default function AdminDashboard() {
           </div>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {lots.slice(0, 4).map((lot) => (
-              <article key={lot.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <article key={lot.id} className="rounded-2xl border border-white/10 bg-white/3 p-5">
                 <div className="flex items-center justify-between gap-3"><h4 className="font-semibold text-white">{lot.name}</h4><span className="text-sm font-semibold text-cyan-300">{money(lot.hourly_rate)}/hr</span></div>
                 <p className="mt-3 flex gap-2 text-sm text-slate-400"><MapPin size={16} />{lot.address}</p>
               </article>
@@ -405,7 +405,7 @@ export default function AdminDashboard() {
 
           <div className="mt-6 grid gap-4">
             {lots.map((lot) => (
-              <article key={lot.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <article key={lot.id} className="rounded-2xl border border-white/10 bg-white/3 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex gap-3"><span className="rounded-xl bg-cyan-400/10 p-3 text-cyan-400"><Building2 size={22} /></span><div><h3 className="font-semibold text-white">{lot.name}</h3><p className="mt-1 text-xs text-slate-500">Lot #{lot.id}</p><p className="mt-3 flex gap-2 text-sm text-slate-400"><MapPin size={16} />{lot.address}</p><p className="mt-2 text-sm font-semibold text-cyan-300">{money(lot.hourly_rate)} per hour</p></div></div>
                   <div className="flex gap-2">
@@ -450,7 +450,7 @@ export default function AdminDashboard() {
           {slotsLoading ? <p className="mt-5 rounded-2xl border border-white/10 p-8 text-center text-sm text-slate-400">Loading slots...</p> : (
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {slots.map((slot) => (
-                <article key={slot.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <article key={slot.id} className="rounded-2xl border border-white/10 bg-white/3 p-5">
                   <div className="flex items-center justify-between"><div><h4 className="text-lg font-bold text-white">{slot.slot_number}</h4><p className="mt-1 text-xs capitalize text-slate-400">{slot.slot_type}</p><p className="mt-2 text-xs text-slate-600">Slot ID: {slot.id}</p></div><CarFront className="text-cyan-400" size={23} /></div>
                   <div className="mt-5 flex gap-2 border-t border-white/10 pt-4">
                     <button type="button" disabled={saving} onClick={() => setSlotForm({ id: slot.id, slot_number: slot.slot_number, slot_type: slot.slot_type })} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 hover:text-cyan-300"><Pencil size={14} />Edit</button>
@@ -468,7 +468,7 @@ export default function AdminDashboard() {
 
       {tab === "bookings" && <AdminBookings lots={lots} />}
 
-      <div className="mt-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="mt-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 p-5">
         <span className="rounded-xl bg-cyan-400/10 p-3 text-cyan-400"><Activity size={22} /></span>
         <div><p className="font-semibold text-white">ParkEasy control center</p><p className="mt-1 text-sm text-slate-400">Administrator operations preserve existing booking and waiting-list history.</p></div>
       </div>

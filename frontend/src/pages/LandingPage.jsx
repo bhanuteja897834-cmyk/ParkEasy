@@ -1,4 +1,4 @@
- import {
+﻿ import {
   ArrowRight,
   CheckCircle2,
   Clock3,
@@ -94,7 +94,7 @@ export default function LandingPage() {
           </div>
 
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-[2rem] bg-cyan-500/10 blur-3xl" />
+            <div className="absolute -inset-5 rounded-4xl bg-cyan-500/10 blur-3xl" />
             <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/90 p-5 shadow-2xl shadow-black/40 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -152,11 +152,11 @@ export default function LandingPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
                   <p className="text-xs text-slate-400">Reservation</p>
                   <p className="mt-1 text-lg font-bold text-white">Simple</p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
                   <p className="text-xs text-slate-400">Arrival</p>
                   <p className="mt-1 text-lg font-bold text-white">Stress-free</p>
                 </div>
@@ -194,7 +194,7 @@ export default function LandingPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-8 sm:p-12 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-cyan-400/15 bg-linear-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-8 sm:p-12 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-400">
               Ready when you are
@@ -215,3 +215,4 @@ export default function LandingPage() {
     </>
   );
 }
+

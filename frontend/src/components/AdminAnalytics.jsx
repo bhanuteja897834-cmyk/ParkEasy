@@ -147,7 +147,7 @@ export default function AdminAnalytics({ lots }) {
 
       <form
         onSubmit={loadAnalytics}
-        className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:grid-cols-3"
+        className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 md:grid-cols-3"
       >
         <label className="text-sm font-medium text-slate-300">
           Parking lot
@@ -221,7 +221,7 @@ export default function AdminAnalytics({ lots }) {
       {loaded && (
         <>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <article className="rounded-2xl border border-white/10 bg-white/3 p-5">
               <Activity className="text-cyan-400" size={22} />
               <p className="mt-4 text-2xl font-bold text-white">
                 {hourlyData.length}
@@ -231,7 +231,7 @@ export default function AdminAnalytics({ lots }) {
               </p>
             </article>
 
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <article className="rounded-2xl border border-white/10 bg-white/3 p-5">
               <Clock3 className="text-cyan-400" size={22} />
               <p className="mt-4 text-2xl font-bold text-white">
                 {totalOccupiedHours}
@@ -241,7 +241,7 @@ export default function AdminAnalytics({ lots }) {
               </p>
             </article>
 
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <article className="rounded-2xl border border-white/10 bg-white/3 p-5">
               <TrendingUp className="text-cyan-400" size={22} />
               <p className="mt-4 text-2xl font-bold text-white">
                 {peakData.length}
@@ -252,7 +252,7 @@ export default function AdminAnalytics({ lots }) {
             </article>
           </div>
 
-          <article className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+          <article className="mt-5 rounded-2xl border border-white/10 bg-white/3 p-5 sm:p-6">
             <h3 className="font-semibold text-white">
               Hourly occupancy
             </h3>
@@ -308,7 +308,7 @@ export default function AdminAnalytics({ lots }) {
             )}
           </article>
 
-          <article className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+          <article className="mt-5 rounded-2xl border border-white/10 bg-white/3 p-5 sm:p-6">
             <h3 className="font-semibold text-white">
               Peak-hour ranking
             </h3>

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -280,7 +280,7 @@ export default function ParkingLotPage() {
 
       <div className="mt-7 grid gap-7 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-7 sm:p-9">
+          <div className="rounded-3xl border border-white/10 bg-linear-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-7 sm:p-9">
             <p className="eyebrow">PARKING LOCATION</p>
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {lot.name}

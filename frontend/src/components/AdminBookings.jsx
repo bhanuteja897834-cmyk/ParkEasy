@@ -143,7 +143,7 @@ export default function AdminBookings({ lots }) {
         </button>
       </div>
 
-      <div className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 sm:grid-cols-2">
         <label className="text-sm font-medium text-slate-300">
           Booking status
           <select
@@ -207,7 +207,7 @@ export default function AdminBookings({ lots }) {
             {bookings.map((booking) => (
               <article
                 key={booking.id}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
+                className="rounded-2xl border border-white/10 bg-white/3 p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>

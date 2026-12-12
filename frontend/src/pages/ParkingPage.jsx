@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   CarFront,
@@ -102,7 +102,7 @@ export default function ParkingPage() {
 
   return (
     <section className="mx-auto min-h-[75vh] max-w-7xl px-5 py-12 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-7 sm:p-10">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-7 sm:p-10">
         <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
 
         <div className="relative max-w-2xl">
@@ -223,8 +223,8 @@ export default function ParkingPage() {
               key={lot.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 transition duration-200 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-xl hover:shadow-cyan-950/20"
             >
-              <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-950">
-                <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(148,163,184,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.16)_1px,transparent_1px)] [background-size:25px_25px]" />
+              <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-white/10 bg-linear-to-br from-cyan-400/10 via-slate-900 to-slate-950">
+                <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(148,163,184,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.16)_1px,transparent_1px)] bg-size-[25px_25px]" />
                 <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-300/20 bg-slate-950/80 text-cyan-400 shadow-lg shadow-black/20">
                   <CarFront size={33} />
                 </span>

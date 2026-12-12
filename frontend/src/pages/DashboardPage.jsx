@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -54,7 +54,7 @@ function StatusBadge({ status }) {
 
 function EmptyState({ icon: Icon, title, description, action }) {
   return (
-    <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-5 py-12 text-center">
+    <div className="rounded-2xl border border-dashed border-white/10 bg-white/2 px-5 py-12 text-center">
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-400">
         <Icon size={26} />
       </span>
@@ -205,7 +205,7 @@ export default function DashboardPage({ adminView = false }) {
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
-      <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-8 sm:p-10">
+      <div className="rounded-3xl border border-white/10 bg-linear-to-br from-cyan-400/10 via-slate-900 to-slate-900 p-8 sm:p-10">
         <p className="eyebrow">Your ParkEasy space</p>
 
         <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
@@ -227,26 +227,26 @@ export default function DashboardPage({ adminView = false }) {
       </div>
 
       <div className="mt-7 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <div className="rounded-2xl border border-white/10 bg-white/3 p-5">
           <CalendarDays className="text-cyan-400" size={22} />
           <p className="mt-4 text-2xl font-bold text-white">
-            {loading ? "—" : bookings.length}
+            {loading ? "â€”" : bookings.length}
           </p>
           <p className="mt-1 text-sm text-slate-400">Total bookings</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <div className="rounded-2xl border border-white/10 bg-white/3 p-5">
           <CheckCircle2 className="text-emerald-400" size={22} />
           <p className="mt-4 text-2xl font-bold text-white">
-            {loading ? "—" : confirmedCount}
+            {loading ? "â€”" : confirmedCount}
           </p>
           <p className="mt-1 text-sm text-slate-400">Confirmed bookings</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <div className="rounded-2xl border border-white/10 bg-white/3 p-5">
           <Clock3 className="text-amber-400" size={22} />
           <p className="mt-4 text-2xl font-bold text-white">
-            {loading ? "—" : waitingCount}
+            {loading ? "â€”" : waitingCount}
           </p>
           <p className="mt-1 text-sm text-slate-400">Active waiting requests</p>
         </div>
@@ -308,7 +308,7 @@ export default function DashboardPage({ adminView = false }) {
       )}
 
       {loading ? (
-        <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-10 text-center text-sm text-slate-400">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/2 p-10 text-center text-sm text-slate-400">
           <RefreshCw className="mx-auto mb-3 animate-spin text-cyan-400" size={23} />
           Loading your activity...
         </div>
@@ -337,7 +337,7 @@ export default function DashboardPage({ adminView = false }) {
               {bookings.map((booking) => (
                 <article
                   key={booking.id}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
+                  className="rounded-2xl border border-white/10 bg-white/3 p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -417,7 +417,7 @@ export default function DashboardPage({ adminView = false }) {
               {waitingEntries.map((entry) => (
                 <article
                   key={entry.id}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
+                  className="rounded-2xl border border-white/10 bg-white/3 p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -481,7 +481,7 @@ export default function DashboardPage({ adminView = false }) {
         </div>
       )}
 
-      <div className="mt-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="mt-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 p-5">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-400">
           <MapPin size={22} />
         </span>
@@ -495,3 +495,4 @@ export default function DashboardPage({ adminView = false }) {
     </section>
   );
 }
+
