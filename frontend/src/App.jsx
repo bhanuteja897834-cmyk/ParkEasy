@@ -18,13 +18,19 @@ function App() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<LandingPage />} />
-            <Route path="login" element={<LoginPage />} />
+
+            <Route path="login" element={<LoginPage requiredRole="user" />} />
+            <Route path="admin/login" element={<LoginPage requiredRole="admin" />} />
+
             <Route path="register" element={<RegisterPage />} />
             <Route path="parking" element={<ParkingPage />} />
             <Route path="parking/:lotId" element={<ParkingLotPage />} />
 
-            <Route element={<ProtectedRoute />}>
+            <Route element={<ProtectedRoute requiredRole="user" />}>
               <Route path="dashboard" element={<DashboardPage />} />
+            </Route>
+
+            <Route element={<ProtectedRoute />}>
               <Route path="profile" element={<ProfilePage />} />
             </Route>
 

@@ -251,3 +251,178 @@
     display: none;
   }
 }
+
+/* ==========================================
+   PARKEASY - SEPARATE USER / ADMIN LOGIN
+   ========================================== */
+
+.auth-section {
+  display: flex;
+  min-height: calc(100vh - 76px);
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgb(8 145 178 / 14%), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgb(15 23 42 / 35%), transparent 60%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 510px;
+  border: 1px solid rgb(148 163 184 / 16%);
+  border-radius: 1.6rem;
+  background: linear-gradient(145deg, rgb(15 23 42 / 98%), rgb(9 17 34 / 98%));
+  padding: 2.4rem;
+  box-shadow: 0 25px 80px rgb(0 0 0 / 38%);
+  backdrop-filter: blur(18px);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* User login - cyan identity */
+.auth-section-user .auth-card {
+  border-top: 3px solid rgb(34 211 238 / 75%);
+  box-shadow: 0 25px 80px rgb(0 0 0 / 38%), 0 0 35px rgb(6 182 212 / 5%);
+}
+
+/* Admin login - blue identity */
+.auth-section-admin .auth-card {
+  border-top: 3px solid rgb(96 165 250 / 85%);
+  box-shadow: 0 25px 80px rgb(0 0 0 / 38%), 0 0 35px rgb(59 130 246 / 7%);
+}
+
+.auth-section-admin .eyebrow {
+  border-color: rgb(96 165 250 / 30%);
+  background: rgb(59 130 246 / 10%);
+  color: #93c5fd;
+}
+
+.auth-section-admin .input-wrap:focus-within {
+  border-color: rgb(96 165 250 / 75%);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 12%);
+}
+
+.auth-section-admin .auth-card .btn-primary {
+  background: linear-gradient(100deg, #38bdf8, #60a5fa);
+}
+
+/* Labels and input fields */
+.auth-card .form-label {
+  display: block;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-card .input-wrap {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.65rem;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 0.95rem;
+  background: #050d20;
+  padding: 0 1rem;
+  color: #94a3b8;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.auth-card .input-wrap:focus-within {
+  border-color: rgb(34 211 238 / 75%);
+  box-shadow: 0 0 0 3px rgb(34 211 238 / 11%);
+  background: #071329;
+}
+
+.auth-card .input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc;
+  caret-color: #22d3ee;
+  color-scheme: dark;
+  font-size: 0.95rem;
+  padding: 0.85rem 0;
+}
+
+.auth-card .input-wrap input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+/* Prevent white browser autofill backgrounds */
+.auth-card .input-wrap input:-webkit-autofill,
+.auth-card .input-wrap input:-webkit-autofill:hover,
+.auth-card .input-wrap input:-webkit-autofill:focus,
+.auth-card .input-wrap input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #22d3ee;
+  -webkit-box-shadow: 0 0 0 1000px #050d20 inset !important;
+  box-shadow: 0 0 0 1000px #050d20 inset !important;
+  transition: background-color 9999s ease-out;
+}
+
+/* Better selected text inside inputs */
+.auth-card .input-wrap input::selection {
+  color: #ecfeff;
+  background: rgb(8 145 178 / 65%);
+}
+
+.auth-card .password-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: color 180ms ease;
+}
+
+.auth-card .password-toggle:hover {
+  color: #22d3ee;
+}
+
+/* Buttons */
+.auth-card .btn-primary {
+  min-height: 54px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.auth-section-user .auth-card .btn-primary {
+  box-shadow: 0 8px 24px rgb(6 182 212 / 15%);
+}
+
+.auth-card .btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Error messages */
+.auth-card .form-error {
+  margin-bottom: 1.25rem;
+  border: 1px solid rgb(248 113 113 / 28%);
+  border-radius: 0.85rem;
+  background: rgb(127 29 29 / 18%);
+  padding: 0.9rem 1rem;
+  color: #fca5a5;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .auth-section {
+    min-height: calc(100vh - 76px);
+    padding: 2rem 1rem;
+  }
+
+  .auth-card {
+    max-width: 100%;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+  }
+}

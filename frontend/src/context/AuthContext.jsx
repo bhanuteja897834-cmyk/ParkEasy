@@ -1,4 +1,4 @@
-import {
+﻿import {
   useCallback,
   useEffect,
   useMemo,
@@ -65,14 +65,21 @@ export function AuthProvider({ children }) {
     };
   }, [token]);
 
-  const login = useCallback(async (credentials) => {
+  const login = useCallback(async (credentials, expectedRole = "user") => {
     const { data } = await api.post("/auth/login", credentials);
+
+    if (data.user?.role !== expectedRole) {
+      throw new Error(
+        expectedRole === "admin"
+          ? "This account does not have administrator access."
+          : "Administrator accounts must use the Admin Login page."
+      );
+    }
 
     localStorage.setItem(TOKEN_KEY, data.access_token);
     localStorage.setItem(USER_KEY, JSON.stringify(data.user));
     localStorage.removeItem(DEMO_KEY);
     setIsDemo(false);
-
     setUser(data.user);
     setLoading(true);
     setToken(data.access_token);
@@ -136,3 +143,4 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   );
 }
+

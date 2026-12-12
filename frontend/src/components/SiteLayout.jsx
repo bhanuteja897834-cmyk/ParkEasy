@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   CarFront,
@@ -123,8 +123,11 @@ export default function SiteLayout() {
               </>
             ) : (
               <>
-                <Link to="/login" className="text-sm font-semibold text-slate-300 transition hover:text-white">
-                  Log in
+                <Link to="/login" className="btn-primary">
+                  User Login
+                </Link>
+                <Link to="/admin/login" className="btn-primary">
+                  Admin Login
                 </Link>
                 <Link to="/register" className="btn-primary">
                   Get started
@@ -181,7 +184,8 @@ export default function SiteLayout() {
                 </>
               ) : (
                 <>
-                  <Link to="/login" onClick={() => setMenuOpen(false)} className="mobile-link">Log in</Link>
+                  <Link to="/login" onClick={() => setMenuOpen(false)} className="mobile-link">User Login</Link>
+                  <Link to="/admin/login" onClick={() => setMenuOpen(false)} className="mobile-link">Admin Login</Link>
                   <Link to="/register" onClick={() => setMenuOpen(false)} className="btn-primary justify-center">Get started</Link>
                 </>
               )}
@@ -196,10 +200,12 @@ export default function SiteLayout() {
 
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <p>© {new Date().getFullYear()} ParkEasy. Find your space. Enjoy the ride.</p>
+          <p>Â© {new Date().getFullYear()} ParkEasy. Find your space. Enjoy the ride.</p>
           <p>Smart parking, made simple.</p>
         </div>
       </footer>
     </div>
   );
 }
+
+

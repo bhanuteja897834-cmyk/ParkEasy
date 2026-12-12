@@ -15,11 +15,19 @@ export default function ProtectedRoute({ requiredRole }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace state={{ from: location }} />;
+    const loginPath = requiredRole === "admin" ? "/admin/login" : "/login";
+
+    return (
+      <Navigate to={loginPath} replace state={{ from: location }} />
+    );
   }
 
   if (requiredRole === "admin" && !isAdmin) {
     return <Navigate to="/dashboard" replace />;
+  }
+
+  if (requiredRole === "user" && isAdmin) {
+    return <Navigate to="/admin" replace />;
   }
 
   return <Outlet />;
