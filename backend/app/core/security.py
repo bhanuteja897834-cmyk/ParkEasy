@@ -31,6 +31,7 @@ def verify_password(
 def create_access_token(
     subject: str | int,
     expires_delta: timedelta | None = None,
+    database: str | None = None,
 ) -> str:
     """Generate a signed JWT access token."""
 
@@ -47,6 +48,9 @@ def create_access_token(
         "iat": now,
         "exp": expire,
     }
+
+    if database is not None:
+        payload["db"] = database
 
     return jwt.encode(
         payload,

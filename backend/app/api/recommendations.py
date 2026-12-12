@@ -1,4 +1,4 @@
-from datetime import datetime
+﻿from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
@@ -24,15 +24,21 @@ def get_recommended_parking_slots(
     start_time: datetime,
     end_time: datetime,
     limit: int = Query(default=10, ge=1, le=50),
+    lot_id: int | None = Query(default=None, ge=1),
     db: Session = Depends(get_db),
 ):
     try:
-        recommendations = recommend_available_slots(
-            db=db,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-        )
+        service_args = {
+            "db": db,
+            "start_time": start_time,
+            "end_time": end_time,
+            "limit": limit,
+        }
+
+        if lot_id is not None:
+            service_args["lot_id"] = lot_id
+
+        recommendations = recommend_available_slots(**service_args)
 
         return [
             {

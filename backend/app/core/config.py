@@ -1,4 +1,4 @@
-﻿import os
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -35,3 +35,27 @@ if not SECRET_KEY or len(SECRET_KEY) < 32:
 
 if ACCESS_TOKEN_EXPIRE_MINUTES <= 0:
     raise ValueError("Token expiration must be positive")
+
+# Comma-separated browser origins allowed to call this API.
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
+
+# Demo access must only be enabled on a dedicated demo backend/database.
+DEMO_MODE = os.getenv("DEMO_MODE", "false").strip().lower() in {
+    "1", "true", "yes"
+}
+DEMO_USER_EMAIL = os.getenv("DEMO_USER_EMAIL", "").strip().lower()
+DEMO_ADMIN_EMAIL = os.getenv("DEMO_ADMIN_EMAIL", "").strip().lower()
+
+
+# Explicit guard: demo login must run on a separately confirmed demo database.
+DEMO_DATABASE_CONFIRMATION = os.getenv(
+    "DEMO_DATABASE_CONFIRMATION", ""
+).strip()

@@ -14,15 +14,13 @@ def recommend_available_slots(
     start_time: datetime,
     end_time: datetime,
     limit: int = 10,
+    lot_id: int | None = None,
 ) -> list[tuple[ParkingSlot, Decimal]]:
     """
-    Recommend available slots by ascending hourly rate.
+    Recommend available parking slots by ascending hourly rate.
 
-    Hash Map:
-        Indexes slots and unavailable slot IDs.
-
-    Min Heap:
-        Prioritizes available slots by hourly rate.
+    HashMap indexes slots and unavailable slot IDs.
+    MinHeap prioritizes the cheapest available slots.
     """
 
     if start_time.tzinfo is None or start_time.utcoffset() is None:
@@ -40,25 +38,28 @@ def recommend_available_slots(
     if not 1 <= limit <= 50:
         raise ValueError("Limit must be between 1 and 50")
 
-    rows = db.execute(
+    statement = (
         select(ParkingSlot, ParkingLot.hourly_rate)
         .join(ParkingLot, ParkingSlot.lot_id == ParkingLot.id)
-    ).all()
+    )
+
+    if lot_id is not None:
+        if lot_id <= 0:
+            raise ValueError("Lot ID must be positive")
+        statement = statement.where(ParkingSlot.lot_id == lot_id)
+
+    rows = db.execute(statement).all()
 
     if not rows:
         return []
 
-    # Custom Hash Map: slot ID -> (slot, hourly rate)
-    slot_index: HashMap[
-        int, tuple[ParkingSlot, Decimal]
-    ] = HashMap()
+    slot_index: HashMap[int, tuple[ParkingSlot, Decimal]] = HashMap()
 
     for slot, hourly_rate in rows:
         slot_index.put(slot.id, (slot, hourly_rate))
 
     slot_ids = [slot.id for slot, _ in rows]
 
-    # Find confirmed bookings that overlap the requested interval.
     unavailable_ids = db.scalars(
         select(Booking.slot_id).where(
             Booking.slot_id.in_(slot_ids),
@@ -68,26 +69,21 @@ def recommend_available_slots(
         )
     ).all()
 
-    # Custom Hash Map: unavailable slot ID -> True
     unavailable_index: HashMap[int, bool] = HashMap()
 
     for slot_id in unavailable_ids:
         unavailable_index.put(slot_id, True)
 
-    # Custom Min Heap: (hourly rate, slot ID)
     min_heap: MinHeap[tuple[Decimal, int]] = MinHeap()
 
     for slot, hourly_rate in rows:
-        if unavailable_index.contains(slot.id):
-            continue
-
-        min_heap.push((hourly_rate, slot.id))
+        if not unavailable_index.contains(slot.id):
+            min_heap.push((hourly_rate, slot.id))
 
     recommendations = []
 
     while not min_heap.is_empty() and len(recommendations) < limit:
         hourly_rate, slot_id = min_heap.pop()
-
         slot_data = slot_index.get(slot_id)
 
         if slot_data is not None:
