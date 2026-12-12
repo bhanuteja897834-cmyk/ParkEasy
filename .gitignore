@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+
+# Test and application logs
+*.log
+logs/
+
+# IDE and operating-system files
+.idea/
+.DS_Store
+Thumbs.db
