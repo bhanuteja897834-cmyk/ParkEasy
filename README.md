@@ -39,29 +39,6 @@ ParkEasy is a smart parking management platform that helps users find parking sp
 - **Authentication:** JWT, Argon2
 - **Deployment:** Vercel, Render
 
-## Run Locally
-
-### Backend
-
-From the `backend` directory, activate your virtual environment, install the backend dependencies, configure the required environment variables, and start the API:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-The backend runs at `http://127.0.0.1:8000` by default.
-
-### Frontend
-
-From the `frontend` directory, install dependencies and start the development server:
-
-```bash
-npm install
-npm run dev
-```
-
-The frontend runs at `http://localhost:5173` by default. Set `VITE_API_BASE_URL` to your backend URL in the frontend environment.
-
 ## Project Structure
 
 ```text
