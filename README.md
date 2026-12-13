@@ -33,7 +33,7 @@ ParkEasy is a smart parking management platform that helps users find parking sp
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, Tailwind CSS
+- **Frontend:** HTML5, React, Vite, Tailwind CSS
 - **Backend:** Python, FastAPI, SQLAlchemy
 - **Database:** PostgreSQL, Neon
 - **Authentication:** JWT, Argon2
